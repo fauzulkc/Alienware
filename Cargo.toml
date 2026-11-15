@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+# Alien Cockpit OSS and the Alienware x17 R2 hardware crates (moved from the Wiregent repo on 2026-11-15).
+# Wiregent's Alienware plugin builds its program, wiregent-alienware.exe, from crates/hw here.
+members = ["crates/oem-alienware", "crates/hw", "crates/hw-service", "crates/hw-probe", "app/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+tempfile = "3"

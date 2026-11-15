@@ -22,3 +22,9 @@ venv/
 build/
 dist/
 bench/results.jsonl
+
+# Rust and the Alien Cockpit app
+target/
+node_modules/
+app/ui/dist/
+app/src-tauri/gen/

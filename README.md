@@ -4,6 +4,28 @@ Get the most out of an Alienware x17 R2 for **AI workloads and gaming in hot,
 humid rooms** (30–40 °C, South/Southeast Asia), with power that adjusts itself
 to the workload and the room.
 
+## Alien Cockpit OSS (the Rust app) and the hardware crates
+
+Moved here from the Wiregent repo on 2026-11-15. A Cargo workspace at the root:
+
+| Path | What |
+|---|---|
+| `app/` | **Alien Cockpit OSS**: the Tauri app (tray, live fans and temperatures, thermal modes, fan boost, daily log). UI in `app/ui`, Rust in `app/src-tauri`. |
+| `crates/oem-alienware` | AWCC WMI packing, discovery, the method and op allow-list, decoders, the fan rules. Pure, no Windows calls. |
+| `crates/hw` | Firmware reader and writer (WMI), CPU power, health, the Dell service drift check. Also builds `wiregent-alienware.exe`, Wiregent's Alienware plugin program. |
+| `crates/hw-service` | The opt-in SYSTEM service (`wiregent-hw.exe`) and its named pipe. Not installed yet. |
+| `crates/hw-probe` | The read-only probe used in H0. |
+
+Builds go to `D:\code\wiregent-targets\cockpit` (`.cargo/config.toml`), where the Start menu shortcut points.
+
+```
+cargo test --workspace
+cd app && npm install && npx tauri build --no-bundle      # release exe
+cd app && npm run dev                                       # UI only, demo data, port 5181
+```
+
+Plans, test catalogue and the cutover runbook are still in the Wiregent repo under `docs/plans/x17-*.md`.
+
 ## Read this first: why this is not a custom BIOS
 
 The original goal was "fork the BIOS and flash an optimized one". On this laptop

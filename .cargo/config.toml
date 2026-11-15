@@ -1,0 +1,3 @@
+# Builds go outside the repo, into the folder the existing build and the Start menu shortcut already use.
+[build]
+target-dir = "D:/code/wiregent-targets/cockpit"
