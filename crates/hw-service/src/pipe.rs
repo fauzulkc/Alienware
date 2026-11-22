@@ -70,10 +70,16 @@ impl Io {
     }
 
     /// After a final answer: give the client up to a second to read it and close, because disconnecting a
-    /// pipe throws away whatever the client hasn't read yet.
+    /// pipe throws away whatever the client hasn't read yet. Whatever the client still sends (such as the
+    /// request a refusal never read) is read and dropped; one byte arriving is not the client closing.
     fn linger(&mut self) {
+        let deadline = std::time::Instant::now() + std::time::Duration::from_millis(1_000);
         let mut b = [0u8; 1];
-        let _ = self.read_exact(&mut b, 1_000);
+        while let Some(left) = deadline.checked_duration_since(std::time::Instant::now()) {
+            if self.read_exact(&mut b, (left.as_millis() as u32).max(1)).is_err() {
+                break;
+            }
+        }
     }
 
     fn write_all(&mut self, data: &[u8]) -> Result<()> {

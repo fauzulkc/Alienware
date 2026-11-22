@@ -60,10 +60,10 @@ pub fn sddl(owner_sid: &str) -> Result<String, String> {
 mod tests {
     use super::*;
 
-    const OWNER: &str = "S-1-5-21-2143562177-3641659095-3702351236-1002";
+    const OWNER: &str = "S-1-5-21-1111111111-2222222222-3333333333-1002";
 
     fn policy() -> Policy {
-        Policy { owner_sid: OWNER.into(), dirs: vec![PathBuf::from(r"C:\Users\fauzu\AppData\Local\Programs\Wiregent"), PathBuf::from(r"C:\Program Files\Wiregent\hw")], any_dir: false, images: client_images() }
+        Policy { owner_sid: OWNER.into(), dirs: vec![PathBuf::from(r"C:\Users\owner\AppData\Local\Programs\Wiregent"), PathBuf::from(r"C:\Program Files\Wiregent\hw")], any_dir: false, images: client_images() }
     }
 
     fn client(image: &str, sid: &str) -> Client {
@@ -73,16 +73,16 @@ mod tests {
     #[test]
     fn only_the_owners_wiregent_programs_in_wiregents_folders() {
         let p = policy();
-        assert!(p.allow(&client(r"C:\Users\fauzu\AppData\Local\Programs\Wiregent\Wiregent.exe", OWNER)).is_ok());
+        assert!(p.allow(&client(r"C:\Users\owner\AppData\Local\Programs\Wiregent\Wiregent.exe", OWNER)).is_ok());
         assert!(p.allow(&client(r"C:\Program Files\Wiregent\hw\wiregent-hwkey.exe", OWNER)).is_ok());
         // C-17: another user, a service account, a look-alike folder, a non-Wiregent program.
-        assert!(p.allow(&client(r"C:\Users\fauzu\AppData\Local\Programs\Wiregent\Wiregent.exe", "S-1-5-21-1-2-3-1001")).is_err());
+        assert!(p.allow(&client(r"C:\Users\owner\AppData\Local\Programs\Wiregent\Wiregent.exe", "S-1-5-21-1-2-3-1001")).is_err());
         assert!(p.allow(&client(r"C:\Program Files\Wiregent\hw\wiregent-hwkey.exe", "S-1-5-18")).is_err());
-        assert!(p.allow(&client(r"C:\Users\fauzu\AppData\Local\Programs\Wiregent-evil\Wiregent.exe", OWNER)).is_err(), "prefix look-alike");
-        assert!(p.allow(&client(r"C:\Users\fauzu\Downloads\Wiregent.exe", OWNER)).is_err());
-        assert!(p.allow(&client(r"C:\Users\fauzu\AppData\Local\Programs\Wiregent\powershell.exe", OWNER)).is_err());
+        assert!(p.allow(&client(r"C:\Users\owner\AppData\Local\Programs\Wiregent-evil\Wiregent.exe", OWNER)).is_err(), "prefix look-alike");
+        assert!(p.allow(&client(r"C:\Users\owner\Downloads\Wiregent.exe", OWNER)).is_err());
+        assert!(p.allow(&client(r"C:\Users\owner\AppData\Local\Programs\Wiregent\powershell.exe", OWNER)).is_err());
         let dev = Policy { any_dir: true, ..policy() };
-        assert!(dev.allow(&client(r"D:\code\wiregent-targets\workers\debug\wiregent-alienware.exe", OWNER)).is_ok());
+        assert!(dev.allow(&client(r"D:\build\debug\wiregent-alienware.exe", OWNER)).is_ok());
         assert!(dev.allow(&client(r"D:\x\notepad.exe", OWNER)).is_err(), "console mode still checks the name");
     }
 

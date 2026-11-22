@@ -1,4 +1,4 @@
-# Fixtures (copied from the owner's tuning repo `D:\code\Alienware`, never read from there by CI)
+# Fixtures (copied from the owner's x17 R2 hardware report; tests never read the originals)
 
 | Id | File | Source | Captured | sha256 of the source |
 |---|---|---|---|---|
